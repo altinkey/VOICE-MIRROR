@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Mirror | Universal AI Echo</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="mirror-container">
+        <header>
+            <div class="logo">
+                <span class="mirror-icon">💎</span>
+                <h1>Voice Mirror</h1>
+            </div>
+            <p class="tagline">The ultimate sonic reflection.</p>
+        </header>
+
+        <div class="mirror-grid">
+            <aside class="sidebar">
+                <!-- Select Vocal Identity -->
+                <section class="card">
+                    <h3><span>👤</span> Select Voice Identity</h3>
+                    <div id="voiceList" class="voice-picker">
+                        <!-- Voices load here -->
+                    </div>
+                    <div class="control-item" style="margin-top: 1rem;">
+                        <div class="upload-dropzone" id="voiceUploadDropzone"
+                            onclick="document.getElementById('voiceUpload').click()">
+                            <span class="icon">🧬</span>
+                            <p style="font-size: 0.75rem; margin-top: 5px;">Upload to Clone Voice</p>
+                        </div>
+                        <input type="file" id="voiceUpload" accept=".wav,.mp3" hidden>
+                    </div>
+                </section>
+
+                <!-- Model Selection Card -->
+                <section class="card">
+                    <h3><span>🧠</span> AI Intelligence</h3>
+                    <div class="control-item">
+                        <label>Speech Model</label>
+                        <select id="whisperModel" class="mirror-select">
+                            <option value="tiny">Tiny (Quick & Fast)</option>
+                            <option value="base">Base (Balanced)</option>
+                            <option value="small">Small (High Precision)</option>
+                            <option value="medium">Medium (Pro Grade)</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label
+                            style="cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 10px;">
+                            <input type="checkbox" id="englishOnly"
+                                style="width: 18px; height: 18px; accent-color: var(--accent-cyan);">
+                            <span>Force English Only</span>
+                        </label>
+                        <small
+                            style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 5px;">Prevents
+                            mis-detecting accents as other languages.</small>
+                    </div>
+                    <div class="control-item">
+                        <label>Brain Temp (Whisper) <span id="whisperTempVal">0.0</span></label>
+                        <input type="range" id="whisperTempSlider" min="0.0" max="1.0" step="0.1" value="0.0">
+                    </div>
+                </section>
+
+                <!-- Vocal Generation Settings (Pocket TTS) -->
+                <section class="card">
+                    <h3><span>⚙️</span> Vocal Refinement</h3>
+                    <div class="control-item">
+                        <label>Vocal Expressiveness <span id="tempVal">0.7</span></label>
+                        <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.7">
+                        <small style="font-size: 0.65rem; color: var(--text-muted);">Expression (Temp)</small>
+                    </div>
+                    <div class="control-item">
+                        <label>Generation Quality <span id="lsdVal">1</span></label>
+                        <input type="range" id="lsdSlider" min="1" max="10" step="1" value="1">
+                        <small style="font-size: 0.65rem; color: var(--text-muted);">Decode Steps</small>
+                    </div>
+                </section>
+
+                <!-- Source File -->
+                <section class="card">
+                    <h3><span>📁</span> Reflect Audio File</h3>
+                    <div class="upload-dropzone" id="processDropzone">
+                        <span class="icon">🎙️</span>
+                        <p style="font-size: 0.75rem; margin-top: 5px;">Drop file to reflect</p>
+                        <input type="file" id="processUpload" accept=".wav,.mp3,.webm" hidden>
+                    </div>
+                    <button id="reReflectBtn" class="re-reflect-btn" style="display: none;">
+                        <span class="icon">🔄</span>
+                        <span class="text">RE-REFLECT SOURCE</span>
+                    </button>
+                </section>
+            </aside>
+
+            <section class="mirror-core">
+                <div class="visualizer-container">
+                    <canvas id="visualizer"></canvas>
+                    <div class="status-indicator" id="statusIcon"></div>
+                </div>
+
+                <div class="action-zone">
+                    <button class="mirror-btn" id="recordBtn">
+                        <span class="btn-text">HOLD TO<br>REFLECT</span>
+                    </button>
+                    <p id="statusText">Mirror is silent...</p>
+                </div>
+
+                <div class="transcript-area">
+                    <div class="transcript-bubble" id="lastHeard">
+                        <span class="label">TRANSCRIPTION</span>
+                        <p class="content">...</p>
+                    </div>
+                    <div class="latency-badge" id="latencyDisplay">0.00s</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/main.js"></script>
+</body>
+
+</html>
